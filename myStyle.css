@@ -1,0 +1,132 @@
+img {
+  -webkit-user-drag: none;   /* 크롬/사파리 */
+  -webkit-touch-callout: none; /* iOS 길게 누르기 메뉴 */
+  user-select: none;         /* 텍스트/이미지 선택 방지 */
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  cursor: url('img/cursor.png'), default;
+  font-family: 'roobert', yoon-px-pixman, sans-serif;
+}
+
+
+/* 기본 커서 */
+body, html {
+  cursor: url('img/cursor.png') 0 0, default;
+}
+
+/* 클릭 가능 */
+button, .clickable, #nextBtn [role="button"], a, #closeBtn, #shakingSign {
+  cursor: url('img/c_cursor.png') 8 2, pointer;
+}
+
+/* 텍스트 입력 */
+input, textarea, .text-field {
+  cursor: url('img/t_cursor.png') 0 16, text;
+}
+
+/* 금지 커서 */
+.disabled, [disabled], .forbidden {
+  cursor: url('img/s_cursor.png') 12 12, not-allowed;
+}
+
+.bg-img1 {
+  position: relative;
+  background-image: url('img/back3.png');
+  background-size: cover;        /* contain → cover로 변경 */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+
+.shake-paused {
+  animation-play-state: paused !important;
+}
+
+:root{
+  /* 기본 위치(중앙 약간 아래 예시) */
+  --sign-left: 50vw;  /* → 오른쪽으로: 값 ↑, 왼쪽으로: 값 ↓ */
+  --sign-top:  88svh; /* → 아래로: 값 ↑, 위로: 값 ↓ */
+
+  /* px 단위 미세 조정 (필요시만) */
+  --sign-dx: 0px;   /* +오른쪽 / -왼쪽 */
+  --sign-dy: 0px;   /* +아래 / -위 */
+}
+
+#shakingSign{
+  position: fixed;
+  left: calc(var(--sign-left) + var(--sign-dx));
+  top:  calc(var(--sign-top)  + var(--sign-dy));
+  transform: translate(-50%, -100%) scale(1);
+  transform-origin: center top;
+  width: 250px; height: auto; z-index: 10;
+  animation: shake 3.5s cubic-bezier(.4,0,.2,1) infinite;
+}
+#shakingSign:hover{
+  animation-play-state: paused;
+  transform: translate(-50%, -100%) scale(1.05);
+  filter: brightness(1.05);
+}
+@keyframes shake{
+  0%{transform:translate(-50%,-100%) scale(1) rotate(0)}
+  10%{transform:translate(-50%,-100%) scale(1) rotate(16deg)}
+  20%{transform:translate(-50%,-100%) scale(1) rotate(-16deg)}
+  30%{transform:translate(-50%,-100%) scale(1) rotate(10deg)}
+  40%{transform:translate(-50%,-100%) scale(1) rotate(-10deg)}
+  55%{transform:translate(-50%,-100%) scale(1) rotate(6deg)}
+  70%{transform:translate(-50%,-100%) scale(1) rotate(-6deg)}
+  85%{transform:translate(-50%,-100%) scale(1) rotate(1deg)}
+  90%{transform:translate(-50%,-100%) scale(1) rotate(-1deg)}
+  100%{transform:translate(-50%,-100%) scale(1) rotate(0)}
+}
+
+/* 1600×900 화면 */
+@media (min-width: 1500px) and (max-width: 1650px) 
+       and (min-height: 840px) and (max-height: 940px) {
+  :root {
+    --sign-left: 50vw;
+    --sign-top: 88svh;
+    --sign-dx: 0px;
+    --sign-dy: 0px;
+  }
+  #shakingSign {
+    width: 11vw;
+  }
+}
+
+/* 1700×1000 화면 */
+@media (min-width: 1651px) and (max-width: 1760px) 
+       and (min-height: 960px) and (max-height: 1040px) {
+  :root {
+    --sign-left: 50vw;
+    --sign-top: 88svh;
+    --sign-dx: 0px;
+    --sign-dy: 0px;
+  }
+  #shakingSign {
+    width: 11vw;
+  }
+}
+
+/* 1920×1200 화면 */
+@media (min-width: 1761px) and (max-width: 1920px) 
+       and (min-height: 1081px) and (max-height: 1200px) {
+  :root {
+    --sign-left: 50vw;   /* 중앙 */
+    --sign-top: 88svh;   /* 아래 위치 유지 */
+    --sign-dx: 0px;
+    --sign-dy: 0px;
+  }
+  #shakingSign {
+    width: 11vw; /* 화면이 커지므로 비율로 조정 */
+  }
+}
+

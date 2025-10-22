@@ -1,0 +1,283 @@
+/* ================================
+   공통 스타일
+================================ */
+* {
+  font-family: "yoon-px-pixman", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+html { font-synthesis: none; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: url('img/test.png') no-repeat center center fixed;
+  background-size: cover;
+  color: #6b4438;
+  overflow: hidden;
+  font-family: "yoon-px-pixman", sans-serif;
+}
+
+/* 텍스트 드래그 방지 */
+body, #typewriter, .dialogue-box, #answerBox, #nextBtn {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* 이미지 클릭/드래그 방지 */
+img {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 커서 정의 */
+body, html { cursor: url('img/cursor.png') 0 0, default; }
+button, .clickable, [role="button"], a, #nextBtn, #closeBtn, #shakingSign {
+  cursor: url('img/c_cursor.png') 8 2, pointer !important;
+}
+input, textarea, .text-field { cursor: url('img/t_cursor.png') 0 16, text; }
+.disabled, [disabled], .forbidden { cursor: url('img/s_cursor.png') 12 12, not-allowed; }
+
+/* 컨테이너 */
+.container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 100px;
+  box-sizing: border-box;
+}
+
+/* 레이 캐릭터 */
+.lay-character {
+  position: absolute;
+  bottom: -150px;
+  left: 300px;
+  width: 860px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 대화 상자 */
+.dialogue-box {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1900px;
+  max-width: none;
+  background: url('img/textbox2.png') center no-repeat;
+  background-size: 100% auto;
+  padding: 50px 60px 50px 180px;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: -1000px;
+}
+
+/* 타이핑 영역 */
+#typewriter {
+  height: 84px;
+  overflow: visible;
+  display: block;
+  position: relative;
+  padding-bottom: 33px;
+  left: 140px;
+}
+
+.text {
+  flex-grow: 1;
+  font-size: 35px;
+  line-height: 1.6;
+}
+
+/* 답변 버튼 박스 */
+#answerBox {
+  pointer-events: auto;
+  opacity: 1;
+  position: absolute;
+  top: 130px;
+  left: 1250px;
+  display: flex;
+  flex-direction: column;
+  gap: -1px;
+}
+
+#answerBox button {
+  background-image: url('img/btn2.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: transparent;
+  width: 770px;
+  height: 180px;
+  font-family: "yoon-px-pixman", sans-serif;
+  font-size: 32px;
+  color: #6b4438;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+#answerBox button:hover {
+  transform: scale(1.04);
+  filter: brightness(1.2);
+}
+
+/* 다음 버튼 */
+#nextBtn {
+  pointer-events: auto;
+  opacity: 1;
+  position: absolute;
+  bottom: 120px;
+  right: 320px;
+  display: none;
+  padding: 14px 25px;
+  font-size: 24px;
+  background-color: #997c70;
+  color: #fffbf3;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* 최종 버튼 */
+#finalButtons {
+  position: absolute;
+  top: 170px;
+  left: 400px;
+  transform: translateX(-50%);
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 1000;
+}
+
+#finalButtons button {
+  width: 790px;
+  height: 190px;
+  font-family: "yoon-px-pixman", sans-serif;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+#finalButtons button:hover {
+  transform: scale(1.04);
+  filter: brightness(1.2);
+}
+
+/* =========================================
+   1600×900 환경 최적화
+========================================= */
+@media (min-width: 1600px) and (max-width: 1699px) and (min-height: 800px) {
+  html { font-size: 15px; }
+
+  .lay-character { bottom: -670px; left: 350px; width: 950px; }
+   .dialogue-box {
+    position: absolute;
+    bottom: -380px;          /* 화면 아래 위치 */
+    left: 73%;               /* 가로 중앙 기준 */
+    transform: translateX(-50%); /* 정확한 가로 중앙 정렬 */
+    width: 2000px;
+    min-height: 380px;
+    padding: 4px 0 5px 160px; /* 상, 우, 하, 좌 */
+    background: url('img/textbox2.png') center no-repeat;
+    background-size: 100% auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #typewriter { left: 165px; font-size: 35px; width: 70%; }
+  .text { font-size: 35px; }
+
+  #answerBox { top: 150px; left: 1300px; width: 1000px; }
+  #answerBox button { height: 190px; font-size: 36px; }
+
+  #nextBtn { bottom: 80px; right: 300px; font-size: 25px; padding: 12px 22px; }
+
+  #finalButtons { top: 200px; width: 900px; gap: 18px; }
+  #finalButtons button { height: 190px; font-size: 36px; }
+}
+
+
+/* =========================================
+   1700×1000 환경 최적화
+========================================= */
+@media (min-width: 1700px) and (max-width: 2199px) and (min-height: 900px) {
+  html { font-size: 15px; }
+
+  .lay-character { bottom: -650px; left: 300px; width: 1000px; }
+   .dialogue-box {
+    position: absolute;
+    bottom: -300px;          /* 화면 아래 위치 */
+    left: 68%;               /* 가로 중앙 기준 */
+    transform: translateX(-50%); /* 정확한 가로 중앙 정렬 */
+    width: 2000px;
+    min-height: 380px;
+    padding: 4px 0 5px 160px; /* 상, 우, 하, 좌 */
+    background: url('img/textbox2.png') center no-repeat;
+    background-size: 100% auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #typewriter { left: 165px; font-size: 35px; width: 70%; }
+  .text { font-size: 40px; }
+
+  #answerBox { top: 150px; left: 1300px; width: 1000px; }
+  #answerBox button { height: 190px; font-size: 37px; }
+
+  #nextBtn { bottom: 80px; right: 300px; font-size: 25px; padding: 12px 22px; }
+
+  #finalButtons { top: 200px; width: 900px; gap: 18px; }
+  #finalButtons button { height: 190px; font-size: 37px; }
+}
+
+/* =========================================
+   1920×1200 환경 전용
+========================================= */
+@media (width: 1920px) and (height: 1200px) {
+  html { font-size: 16px; }
+
+  .lay-character { bottom: -600px; left: 320px; width: 1050px; }
+
+  .dialogue-box {
+    position: absolute;
+    bottom: -250px;
+    left: 65%;                  /* 항상 가로 중앙 */
+    transform: translateX(-50%); /* 중앙 정렬 유지 */
+    width: 2000px;
+    min-height: 400px;
+    padding: 4px 0 5px 160px;
+    background: url('img/textbox2.png') center no-repeat;
+    background-size: 100% auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  #typewriter { left: 160px; font-size: 36px; width: 70%; }
+  .text { font-size: 38px; }
+
+  #answerBox { top: 180px; left: 1350px; width: 1050px; }
+  #answerBox button { height: 200px; font-size: 38px; }
+
+  #nextBtn { bottom: 80px; right: 330px; font-size: 28px; padding: 14px 25px; }
+
+  #finalButtons { top: 270px; width: 950px; gap: 20px; }
+  #finalButtons button { height: 200px; font-size: 38px; }
+}
+
